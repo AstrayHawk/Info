@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdRadhu Privacy Policy</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; line-height: 1.6; color: #1c1f1d; }
+  h1 { color: #0F5C3B; margin-bottom: 4px; }
+  h2 { color: #0F5C3B; margin-top: 32px; font-size: 1.2rem; }
+  .date { color: #5d655f; margin-top: 0; }
+  .summary { background: #E6F5EC; border-left: 4px solid #1B8A5A; padding: 12px 16px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border: 1px solid #d5dcd7; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f2f5f3; }
+  code { background: #f2f5f3; padding: 1px 4px; border-radius: 3px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121614; color: #e3e8e5; }
+    h1, h2 { color: #7fd3a8; }
+    .summary { background: #17301f; }
+    th { background: #1d2420; } th, td { border-color: #2e3832; }
+    code { background: #1d2420; }
+    a { color: #8cc8f0; }
+  }
+</style>
+</head>
+<body>
+<h1>AdRadhu Privacy Policy</h1>
+<p class="date">Effective date: 13 December 2026</p>
+
+<p class="summary">This policy explains how the AdRadhu Android app ("the app", "we") handles your data.
+In short: <strong>the ad filtering happens entirely on your device, and we do not collect, store on any
+server, or sell your personal data.</strong> The app is free and shows ads from Google AdMob. Google may
+collect some device data to show those ads, as described below.</p>
+
+<h2>What the app does</h2>
+<p>AdRadhu blocks ads, trackers and harmful domains. It uses Android's VpnService to create a
+<strong>local</strong> VPN on your phone. This local VPN only receives DNS requests (the lookups apps make
+to find the address of a server). The app checks each requested domain name against a blocklist stored on your device:</p>
+<ul>
+  <li><strong>Blocked domains</strong> get an empty answer (0.0.0.0 or "not found") from the app itself. Nothing is sent anywhere.</li>
+  <li><strong>Allowed domains</strong> are forwarded to the public DNS server you selected in Settings
+  (Cloudflare, Google, Quad9 or AdGuard). The answer is sent back to the app that asked.</li>
+</ul>
+<p>Only DNS traffic passes through the app. All other internet traffic goes directly from your apps to the
+internet as usual. The app does <strong>not</strong> route your traffic through any server run by us. We do not run any servers.</p>
+
+<h2>Data processed on your device</h2>
+<table>
+  <tr><th>Data</th><th>Why</th><th>Where it stays</th></tr>
+  <tr><td>Domain names your apps look up</td><td>To decide whether to block them</td><td>Checked in memory on your device</td></tr>
+  <tr><td>Recent activity log (up to 1,000 domains, with time and blocked/allowed; the oldest entries are deleted first)</td><td>So you can see what was blocked and allow a domain</td><td><strong>Memory only.</strong> Never written to storage. Erased when you tap Clear or when the app is closed or the phone restarts</td></tr>
+  <tr><td>Counters (number of requests checked and blocked)</td><td>Shown on the home screen</td><td>Saved on your device</td></tr>
+  <tr><td>Number of turns left (how many more times you can turn protection on before watching an ad)</td><td>To run the free turns and rewarded ads</td><td>Saved on your device</td></tr>
+  <tr><td>Your settings, allowed domains and custom blocked domains</td><td>To remember your choices</td><td>Saved on your device</td></tr>
+  <tr><td>Downloaded blocklist</td><td>To block ad and tracker domains</td><td>Saved on your device</td></tr>
+</table>
+<p>None of this data is sent to us or to Google. It is excluded from Android backups. Uninstalling the app deletes all of it.</p>
+<p>The domains you visit and the activity log are <strong>never</strong> shared with the ad provider.</p>
+
+<h2>Advertising (Google AdMob)</h2>
+<p>The app is free and is supported by ads from <strong>Google AdMob</strong>:</p>
+<ul>
+  <li><strong>Rewarded video ads:</strong> you get 3 free turns (one turn is used each time you turn protection on).
+  After that, you can watch a short video ad to get 3 more turns.</li>
+  <li><strong>Native ads:</strong> small ads on the Home, Activity and Settings screens.</li>
+</ul>
+<p>The app itself is excluded from its own filter so that these ads can load. To show and measure ads and prevent
+fraud, the Google Mobile Ads SDK may collect and process:</p>
+<ul>
+  <li>Device identifiers, such as the <strong>advertising ID</strong> and app set ID</li>
+  <li>Your <strong>IP address</strong>, which may be used to estimate your general location (city or region)</li>
+  <li>Ad interactions (for example, ads viewed and tapped), app performance and crash diagnostics</li>
+  <li>Basic device information (model, operating system version, language)</li>
+</ul>
+<p>This data is sent to Google, not to us. Google's use of it is covered by
+<a href="https://policies.google.com/privacy">Google's privacy policy</a> and
+<a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.</p>
+<p><strong>Your choices:</strong></p>
+<ul>
+  <li>If you are in the European Economic Area, the UK or Switzerland, the app asks for your consent before
+  personalized ads are shown. You can change your choice any time in <strong>Settings → Ad privacy choices</strong>.</li>
+  <li>You can reset or delete your advertising ID, or opt out of personalized ads, in Android
+  <strong>Settings → Privacy → Ads</strong> (the exact path depends on your phone).</li>
+</ul>
+
+<h2>Data sent to third parties</h2>
+<p>The app talks to only these outside services, and only for the reasons below:</p>
+<ol>
+  <li><strong>Your chosen DNS server</strong> (Cloudflare 1.1.1.1, Google 8.8.8.8, Quad9 9.9.9.9 or AdGuard 94.140.14.14).
+  Domain names that are not blocked are forwarded to it, as your phone would normally do without the app.
+  That provider's privacy policy applies to those lookups:
+    <ul>
+      <li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></li>
+      <li><a href="https://developers.google.com/speed/public-dns/privacy">Google Public DNS</a></li>
+      <li><a href="https://quad9.net/privacy/policy/">Quad9</a></li>
+      <li><a href="https://adguard-dns.io/en/privacy.html">AdGuard DNS</a></li>
+    </ul>
+  </li>
+  <li><strong>Blocklist downloads</strong> from GitHub (raw.githubusercontent.com, adguardteam.github.io).
+  These are plain file downloads. The app sends no personal information. Like any download, the server sees your IP address.</li>
+  <li><strong>Google AdMob</strong>, to show ads, as described in the Advertising section above.</li>
+</ol>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>No accounts or sign-in</li>
+  <li>No analytics or crash reporting of our own</li>
+  <li>No access to your location (GPS), contacts, photos, files or other personal data</li>
+  <li>No selling of your data</li>
+  <li>We never share the domains you visit or your activity log with anyone, including the ad provider</li>
+</ul>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>VPN:</strong> to run the local DNS filter described above.</li>
+  <li><strong>Internet / network state:</strong> to forward allowed lookups, download blocklists, load ads and detect whether
+  Android's Private DNS setting would bypass the filter.</li>
+  <li><strong>Foreground service / notifications:</strong> to show the ongoing "protection is on" notification while the filter runs.</li>
+  <li><strong>Advertising ID (AD_ID):</strong> added by the Google Mobile Ads SDK to show ads.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The app is not directed at children under 13 and does not knowingly collect any data from children. Ads are not intended for children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published at this address with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <code>&lt;AstrayHawk@gmail.com&gt;</code></p>
+</body>
+</html>
