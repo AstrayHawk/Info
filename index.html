@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,7 +67,7 @@
             display:flex;align-items:center;justify-content:space-between;
             gap:16px;padding-top:12px;padding-bottom:12px
         }
-        .tabs{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:12px}
+        .tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--chip);padding:4px;border-radius:12px}
         .tab{
             border:0;background:none;font:700 13px 'Manrope',sans-serif;
             color:var(--muted);padding:8px 16px;border-radius:9px;
@@ -197,6 +196,11 @@
                     data-tab="web" onclick="switchTab(this)">
                 Websites <span class="cnt" id="tc-web"></span>
             </button>
+
+            <button class="tab" role="tab" aria-selected="false"
+                    data-tab="unpublished" onclick="switchTab(this)">
+                UnPublished <span class="cnt" id="tc-unpublished"></span>
+            </button>
         </div>
 
         <label class="search">
@@ -205,7 +209,7 @@
                 <circle cx="7" cy="7" r="4.5"/>
                 <path d="M10.5 10.5l3 3"/>
             </svg>
-            <input id="q" type="search" placeholder="Search games, apps and websites"
+            <input id="q" type="search" placeholder="Search this section"
                    aria-label="Search" oninput="filter()">
         </label>
     </div>
@@ -280,8 +284,8 @@
         {name:'Numzy',desc:'Fun math puzzles for kids to learn numbers.',p:'purple',t:'play',link:R+'com.hawks.numzy'},
         {name:'Rank Zero',desc:'Rise from F-Rank to S-Rank. Slash through dungeons, slay bosses, awaken.',p:'pink',t:'play',link:R+'com.hawks.rankzero',beta:true},
         {name:'Color Cascada',desc:'Drop blocks, clear lines and set off color chain reactions for huge combos!',p:'cyan',t:'play',link:R+'com.hawks.colorcascade',beta:true},
-        {name:'Blood Chain',desc:'Slay cursed undead, rupture the horde in blood chains, and survive until dawn.',p:'purple',t:'play',link:R+'com.hawks.bloodchain'},
-        {name:'War Hold',desc:'Build your village, train troops and raid strongholds. Play offline any time.',p:'cyan',t:'play',link:R+'com.hawks.warhold'},
+        {name:'Blood Chain',desc:'Slay cursed undead, rupture the horde in blood chains, and survive until dawn.',p:'purple',t:'play',link:R+'com.hawks.bloodchain',beta:true},
+        {name:'War Hold',desc:'Build your village, train troops and raid strongholds. Play offline any time.',p:'cyan',t:'play',link:R+'com.hawks.warhold',beta:true},
     ];
 
     const WEB = [
@@ -290,6 +294,14 @@
         {name:'Text Encryption Tool',desc:'Encrypt and decrypt text with a modern tool.',p:'purple',t:'web',link:'https://trinetra3.netlify.app/Pages/Encrypt.html'},
         {name:'ProtoPing Docs',desc:'Documentation for the ProtoPing app.',p:'green',t:'web',link:'https://protoping.onrender.com/'}
     ];
+
+    const UNPUBLISHED = [...APPS, ...GAMES, ...WEB].filter(d => d.beta);
+    const sections = {
+        apps: APPS.filter(d => !d.beta),
+        games: GAMES.filter(d => !d.beta),
+        web: WEB.filter(d => !d.beta),
+        unpublished: UNPUBLISHED
+    };
 
     let activeTab = 'apps';
 
@@ -367,12 +379,12 @@
         el.classList.add('active');
         document.getElementById('q').value = '';
 
-        render(activeTab === 'games' ? GAMES : activeTab === 'apps' ? APPS : WEB, '');
+        render(sections[activeTab], '');
     }
 
     function filter() {
         render(
-            activeTab === 'games' ? GAMES : activeTab === 'apps' ? APPS : WEB,
+            sections[activeTab],
             document.getElementById('q').value.toLowerCase().trim()
         );
     }
@@ -383,11 +395,13 @@
     document.getElementById('hero-all').innerHTML =
         ICON.play + 'All apps on Play Store';
 
-    document.getElementById('tc-games').textContent = GAMES.length;
-    document.getElementById('tc-apps').textContent = APPS.length;
-    document.getElementById('tc-web').textContent = WEB.length;
+    document.getElementById('tc-games').textContent = sections.games.length;
+    document.getElementById('tc-apps').textContent = sections.apps.length;
+    document.getElementById('tc-web').textContent = sections.web.length;
 
-    render(APPS, '');
+    document.getElementById('tc-unpublished').textContent = sections.unpublished.length;
+
+    render(sections.apps, '');
 </script>
 
 </body>
